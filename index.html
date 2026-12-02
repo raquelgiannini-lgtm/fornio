@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del Fornio · Phormium</title>
+<meta name="description" content="Cuidado de fornios (Phormium): iluminacion, sustrato, abono y riego, y diagnóstico por foto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f2a1c;--f:#1d5a3a;--e:#2e7d52;--s:#a9c9b1;--mist:#e9f1e7;--cream:#f8f5ee;--ac:#c4742a;--mu:#5b6d62}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.65 Inter,system-ui,sans-serif;background:var(--cream);color:#1e2e25}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;color:var(--ink);line-height:1.12;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.7rem)}h3{font-size:1.3rem}
+.w{max-width:1120px;margin:auto;padding:0 22px}
+.ey{display:block;font:600 .78rem Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+header{background:radial-gradient(120% 120% at 80% 0,#2e7d52 0,#1d5a3a 38%,#0f2a1c 100%);color:#fff;padding:84px 0 130px;position:relative;overflow:hidden}
+header h1{color:#fff;font-size:clamp(3rem,9vw,6rem);margin:0 0 .15em}
+header h1 i{font-weight:500;color:var(--s)}
+header p{max-width:520px;font-size:1.2rem;color:#d3e6d8}
+.hf{position:absolute;right:-60px;bottom:-40px;width:min(560px,75vw);opacity:.5}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;font:600 1rem Inter;padding:14px 28px;border-radius:99px;text-decoration:none;cursor:pointer;margin-top:12px;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#d8843a}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+nav{position:sticky;top:0;z-index:9;background:rgba(248,245,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e0dccf}
+nav .w{display:flex;gap:4px;overflow-x:auto;padding:10px 22px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--f);font-weight:500;font-size:.93rem;padding:7px 15px;border-radius:99px}
+nav a:hover{background:var(--mist)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:-80px;position:relative}
+.q{background:#fff;border-radius:20px;padding:24px;box-shadow:0 14px 40px rgba(15,42,28,.14)}
+.q b{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--mist);font-size:1.4rem;margin-bottom:12px}
+.q h3{font-size:1.15rem;margin-bottom:.2em}.q p{margin:0;font-size:.95rem;color:var(--mu)}
+section{padding:80px 0 0}.lead{max-width:640px;color:var(--mu);font-size:1.08rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.filters button{border:1.5px solid var(--s);background:transparent;color:var(--f);font:500 .95rem Inter;padding:9px 20px;border-radius:99px;cursor:pointer;transition:.15s}
+.filters button.on{background:var(--f);border-color:var(--f);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 6px rgba(15,42,28,.06),0 12px 32px rgba(15,42,28,.08);transition:.25s}
+.card:hover{transform:translateY(-5px)}.card.hide{display:none}
+.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(#e6f0e0,#c6dcc0)}
+.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%}.ph img{object-fit:cover}
+.cb{padding:22px 24px 26px}.cb em{display:block;color:var(--mu);font-size:.9rem;margin:-.2em 0 .6em}.cb p{margin:0 0 14px;font-size:.97rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--mist);color:var(--f);font:600 .78rem Inter;padding:5px 12px;border-radius:99px}.chip.s{background:#fbe8cf;color:#8a4a10}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.box{background:#fff;border-radius:22px;padding:28px;box-shadow:0 2px 6px rgba(15,42,28,.06),0 12px 32px rgba(15,42,28,.07)}
+ul.ok{padding-left:20px;margin:.5em 0}ul.ok li{margin:.4em 0}
+.mix{display:flex;height:52px;border-radius:14px;overflow:hidden;margin:16px 0;font:600 .82rem Inter;color:#fff}
+.mix span{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:14px 0}
+.months span{text-align:center;font:600 .72rem Inter;padding:11px 0;border-radius:9px;background:#eceae0;color:#9aa398}.months .on{background:var(--e);color:#fff}
+.tw{overflow-x:auto;border-radius:18px;box-shadow:0 12px 32px rgba(15,42,28,.08)}table{width:100%;border-collapse:collapse;min-width:560px;background:#fff}
+th,td{padding:16px 18px;text-align:left;border-bottom:1px solid #ece9de}th{background:var(--ink);color:#fff;font-weight:500;font-size:.92rem}
+td:first-child{font-weight:600;color:var(--ink)}tr:last-child td{border:0}
+.tip{background:#fff;border-left:4px solid var(--ac);padding:16px 20px;border-radius:0 14px 14px 0;margin:22px 0;box-shadow:0 4px 14px rgba(15,42,28,.06)}
+.scan{background:var(--ink);color:#dfece3;border-radius:28px;padding:clamp(24px,5vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px}
+.scan h2{color:#fff}.scan p{color:#b9d0c1}
+.drop{display:block;border:2px dashed #4d7a5e;border-radius:18px;padding:26px;text-align:center;cursor:pointer;color:#fff;font-weight:600;margin:16px 0;transition:.2s}.drop:hover{border-color:var(--ac);background:rgba(255,255,255,.04)}
+select,input[type=password]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #3d6650;background:#173826;color:#fff;font:400 1rem Inter;margin:6px 0}
+details{margin-top:14px;font-size:.92rem}summary{cursor:pointer;color:var(--s);font-weight:600}
+.out{background:#173826;border-radius:20px;padding:22px;min-height:260px}
+.out img{width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.badge{display:inline-block;font:600 .8rem Inter;padding:5px 14px;border-radius:99px;margin-bottom:10px}
+.b1{background:#2e7d52;color:#fff}.b2{background:#d9a441;color:#2a1c00}.b3{background:#c2503a;color:#fff}
+.it{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.95rem}.it b{color:#fff}
+.small{font-size:.8rem;color:#8fb09b;margin-top:12px}
+footer{margin-top:90px;background:var(--ink);color:#a9c4b2;padding:34px 0;font-size:.9rem;text-align:center}
+@media(max-width:560px){body{font-size:16px}.months span{font-size:.6rem}}
+</style>
+</head>
+<body>
+<!-- Fotos reales: guarda las imágenes en la carpeta "img/" con estos nombres: tenax.jpg, purpureum.jpg, maori-sunrise.jpg, yellow-wave.jpg, variegatum.jpg, tricolor.jpg. Sin ellas se muestra una ilustración. -->
+<header>
+  <svg class="hf" id="hf" viewBox="0 0 120 120" aria-hidden="true"></svg>
+  <div class="w"><span class="ey" style="color:var(--s)">Guía de cuidado · Phormium</span>
+    <h1>El <i>Fornio</i></h1>
+    <p>Estructura, color y carácter todo el año. Aprende a cuidar cada variedad y diagnostica tu planta con una foto.</p>
+    <a class="btn" href="#foto">📷 Diagnosticar mi fornio</a></div>
+</header>
+<nav><div class="w"><a href="#resumen">Resumen</a><a href="#variedades">Variedades</a><a href="#foto">Diagnóstico por foto</a><a href="#sustrato">Sustrato</a><a href="#abono">Abono</a><a href="#riego">Riego</a><a href="#problemas">Problemas</a></div></nav>
+<main class="w">
+<div class="quick" id="resumen">
+  <div class="q"><b>☀️</b><h3>Luz</h3><p>Sol pleno o media sombra luminosa. Más sol, más color.</p></div>
+  <div class="q"><b>🪴</b><h3>Sustrato</h3><p>Fértil y muy bien drenado. Odia el agua estancada.</p></div>
+  <div class="q"><b>🌱</b><h3>Abono</h3><p>Solo en primavera y verano, en dosis suaves.</p></div>
+  <div class="q"><b>💧</b><h3>Riego</h3><p>Profundo y espaciado: 1 a 3 veces por semana según época.</p></div>
+</div>
+
+<section id="variedades"><span class="ey">01 · Variedades</span><h2>Conoce cada fornio</h2>
+  <p class="lead">Las verdes son las más tolerantes. Las rojas, rosadas y bronce piden mucha luz; las variegadas prefieren que el sol de la tarde les llegue suavizado.</p>
+  <div class="filters" id="f"><button class="on" data-f="all">Todas</button><button data-f="sol">☀️ Sol pleno</button><button data-f="media">⛅ Media sombra</button></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="foto"><div class="scan">
+  <div><span class="ey">02 · Diagnóstico</span><h2>Sácale una foto y te digo qué le falta</h2>
+    <p>Encuadra la mata con buena luz natural, de cerca y sin tierra de fondo.</p>
+    <label class="drop"><input type="file" id="fi" accept="image/*" capture="environment" hidden>📷 Tomar o elegir una foto</label>
+    <label for="vs" style="font-size:.9rem">¿Qué variedad es?</label>
+    <select id="vs"><option value="">No lo sé</option><option value="tenax">Phormium tenax (verde)</option><option value="purpureum">‘Purpureum’ (bronce-púrpura)</option><option value="maori">‘Maori Sunrise’ (rosa y bronce)</option><option value="yellow">‘Yellow Wave’ (amarillo-lima)</option><option value="variegatum">‘Variegatum’ (verde y crema)</option><option value="tricolor">‘Tricolor’ (enano)</option></select>
+    <button class="btn" id="go" disabled>Analizar planta</button>
+    <details><summary>Activar análisis con IA (recomendado)</summary>
+      <p>Pega tu clave de la API de Anthropic para un diagnóstico detallado. Se usa solo desde tu navegador y las fotos se envían a Anthropic. No la subas al repositorio ni la uses en un equipo ajeno. Sin clave, se hace un análisis básico de color en tu dispositivo.</p>
+      <input type="password" id="key" placeholder="sk-ant-…" autocomplete="off">
+      <label><input type="checkbox" id="rem"> Recordarla en este navegador</label></details>
+  </div>
+  <div class="out"><img id="pv" alt="Tu foto" hidden><div id="res"><p style="margin:0">Aquí aparecerá el diagnóstico de tu fornio.</p></div></div>
+</div></section>
+
+<section id="sustrato"><span class="ey">03 · Sustrato</span><h2>Raíces felices</h2>
+  <div class="two"><div class="box"><h3>Mezcla para maceta</h3>
+    <div class="mix"><span style="flex:2;background:#5b3d2a">50 % tierra y compost</span><span style="flex:1;background:#8d7d5c">25 % perlita o arena</span><span style="flex:1;background:#3f7a45">25 % corteza</span></div>
+    <ul class="ok"><li>Maceta grande, con agujeros de drenaje.</li><li>pH ligeramente ácido a neutro (≈ 5,5–7).</li><li>2–3 cm de corteza arriba conservan humedad y frenan malezas.</li></ul></div>
+  <div class="box"><h3>En el jardín</h3><ul class="ok"><li>Hoyo del doble de ancho que el cepellón.</li><li>Tierra del lugar mezclada con compost; si es arcillosa, suma arena gruesa.</li><li>Corona a ras del suelo, sin enterrar la base de las hojas.</li><li>Evita zonas donde se encharca.</li></ul></div></div>
+</section>
+
+<section id="abono"><span class="ey">04 · Fertilizante</span><h2>Poco, pero a tiempo</h2>
+  <div class="box"><div class="months" id="mo"></div><p style="margin:0;font-size:.88rem;color:var(--mu)">En verde, la temporada de crecimiento (hemisferio sur). En otoño e invierno, descanso.</p>
+  <div class="two" style="margin-top:20px"><div><h3>En maceta</h3><ul class="ok"><li>Liberación lenta equilibrada (tipo 14-14-14) a inicios de primavera y a mitad del verano.</li><li>O líquido a media dosis cada 3–4 semanas.</li></ul></div>
+  <div><h3>En el suelo</h3><ul class="ok"><li>Compost o humus de lombriz cada primavera.</li><li>Las variedades de color agradecen algo de potasio.</li></ul></div></div></div>
+</section>
+
+<section id="riego"><span class="ey">05 · Riego semanal</span><h2>Profundo y espaciado</h2>
+  <p class="lead">Riega a fondo y deja secar los primeros 3–5 cm de sustrato antes de volver a regar.</p>
+  <div class="tw" style="margin-top:20px"><table><tr><th>Situación</th><th>Verano</th><th>Primavera y otoño</th><th>Invierno</th></tr>
+  <tr><td>Recién plantado</td><td>2 veces por semana</td><td>1–2 veces por semana</td><td>1 vez cada 10 días</td></tr>
+  <tr><td>Establecido en suelo</td><td>1 vez por semana</td><td>1 vez cada 10–14 días</td><td>Solo con lluvia</td></tr>
+  <tr><td>En maceta</td><td>2–3 veces por semana</td><td>1–2 veces por semana</td><td>1 vez cada 7–10 días</td></tr></table></div>
+  <div class="tip"><b>Truco del dedo:</b> hunde un dedo 4 cm. Si sale seco, riega; si sale húmedo, espera. Son cifras orientativas: calor, viento y tamaño de maceta mandan.</div>
+</section>
+
+<section id="problemas"><span class="ey">06 · Problemas frecuentes</span><h2>Señales y soluciones</h2>
+  <div class="two"><div class="box"><h3>Puntas marrones</h3><p>Riego poco profundo, viento seco o sol muy fuerte en variegadas. Riega a fondo y dales media sombra por la tarde.</p></div>
+  <div class="box"><h3>Color apagado</h3><p>Casi siempre es falta de luz. Muévela a sol directo de la mañana.</p></div>
+  <div class="box"><h3>Base blanda u hojas amarillas</h3><p>Exceso de agua o mal drenaje. Espacia el riego, revisa los agujeros y trasplanta si hay pudrición.</p></div>
+  <div class="box"><h3>Cochinilla algodonosa</h3><p>Se aloja en la base de las hojas. Retírala con algodón y alcohol o aplica jabón potásico.</p></div></div>
+  <div class="tip"><b>Mantenimiento anual:</b> corta las hojas secas desde la base y divide la mata cada 3–4 años, en primavera. Protege del frío fuerte a las variedades de color.</div>
+</section>
+</main>
+<footer><div class="w">Guía del Fornio · Phormium</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+function fan(c){let o='';const n=11,ix=[...Array(n).keys()].sort((p,q)=>Math.abs(q-5)-Math.abs(p-5));
+ for(const i of ix){const a=(-52+104*i/(n-1))*Math.PI/180,L=84-Math.abs(i-5)*4+(i%2)*6,s=Math.sin(a),co=Math.cos(a),x=60+L*s*1.05,y=112-L*co,mx=60+L*.5*s,my=112-L*.5*co;
+  for(const[w,col]of[[7,c[0]],[2.4,c[1]]]){if(col)o+=`<path d="M60 112Q${mx+co*w} ${my+s*w} ${x} ${y}Q${mx-co*w} ${my-s*w} 60 112Z" fill="${col}"/>`}}
+ return o+'<ellipse cx="60" cy="114" rx="14" ry="4" fill="#173826" opacity=".35"/>'}
+$('hf').innerHTML=fan(['#8fc79a','#3f7d52']);
+const V=[
+{n:'Phormium tenax',e:'Fornio verde',s:'tenax',c:['#3f7d3a','#2f6b45'],l:'sol media',h:'2–3 m',f:'Muy buena',t:'La especie original: hojas verdes, rígidas y erguidas. La más robusta; tolera sol pleno y media sombra.'},
+{n:'‘Purpureum’',e:'Fornio bronce-púrpura',s:'purpureum',c:['#5b3a4f','#7d5568'],l:'sol',h:'1,5–2,5 m',f:'Buena',t:'Hojas bronce oscuro que dan contraste. Con poca luz se vuelven verdosas.'},
+{n:'‘Maori Sunrise’',e:'Fornio rosa y bronce',s:'maori-sunrise',c:['#e98e7b','#b98a45'],l:'sol',h:'0,9–1,2 m',f:'Media',t:'Tonos rosa, cobre y dorado. Compacto y arqueado, ideal para maceta; necesita mucha luz.'},
+{n:'‘Yellow Wave’',e:'Fornio amarillo-lima',s:'yellow-wave',c:['#c3d343','#7ea92f'],l:'sol media',h:'1–1,5 m',f:'Media',t:'Hojas amarillo-lima de porte caído. Con sol fuerte de tarde, mejor media sombra.'},
+{n:'‘Variegatum’',e:'Fornio verde y crema',s:'variegatum',c:['#efe6b0','#4f8d45'],l:'sol media',h:'1,5–2 m',f:'Media',t:'Hojas verdes con bordes crema. Luminosa y elegante; protégela del sol abrasador del mediodía.'},
+{n:'‘Tricolor’ (P. cookianum)',e:'Fornio enano tricolor',s:'tricolor',c:['#8dbb6f','#e9a0a0'],l:'media sol',h:'0,6–0,9 m',f:'Media-baja',t:'Pequeño y colgante, con franjas verdes, crema y rosadas. El que mejor lleva la media sombra.'}];
+const g=$('grid');
+V.forEach(v=>{const d=document.createElement('article');d.className='card';d.dataset.l=v.l;
+ const lu=v.l==='sol'?'☀️ Sol pleno':v.l==='sol media'?'☀️ Sol o ⛅ media sombra':'⛅ Media sombra';
+ d.innerHTML=`<div class="ph"><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ilustración de ${v.n}">${fan(v.c)}</svg><img src="img/${v.s}.jpg" alt="${v.n}" loading="lazy" onerror="this.remove()"></div><div class="cb"><h3>${v.n}</h3><em>${v.e}</em><p>${v.t}</p><div class="chips"><span class="chip s">${lu}</span><span class="chip">Altura: ${v.h}</span><span class="chip">Frío: ${v.f}</span></div></div>`;g.appendChild(d)});
+$('f').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#f button').forEach(x=>x.classList.toggle('on',x===b));
+ g.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',!(b.dataset.f==='all'||c.dataset.l.includes(b.dataset.f))))};
+const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+$('mo').innerHTML=M.map((m,i)=>`<span${[0,1,8,9,10,11].includes(i)?' class="on"':''}>${m}</span>`).join('');
+
+/* ---- Diagnóstico por foto ---- */
+const cv=document.createElement('canvas'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{const k=localStorage.getItem('fk');if(k){$('key').value=k;$('rem').checked=true}}catch(e){}
+$('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();
+ im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height));cv.width=im.width*k|0;cv.height=im.height*k|0;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  $('pv').src=cv.toDataURL('image/jpeg',.85);$('pv').hidden=false;$('go').disabled=false;$('res').innerHTML='<p style="margin:0">Foto lista. Pulsa «Analizar planta».</p>';URL.revokeObjectURL(im.src)};
+ im.src=URL.createObjectURL(f)};
+const show=(st,resumen,items,extra)=>{const b={sano:['b1','Se ve sana'],regular:['b2','Necesita ajustes'],mal:['b3','Necesita atención']}[st]||['b2','Resultado'];
+ $('res').innerHTML=`<span class="badge ${b[0]}">${b[1]}</span><p style="margin:.2em 0 8px;color:#fff">${esc(resumen)}</p>`+items.map(i=>`<div class="it"><b>${esc(i[0])}</b><br>${esc(i[1])}</div>`).join('')+(extra||'')};
+function local(){const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.drawImage(cv,0,0,96,96);const d=x.getImageData(0,0,96,96).data;
+ let G=0,Y=0,B=0,T=0;
+ for(let i=0;i<d.length;i+=4){const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),s=mx?(mx-mn)/mx:0;if(mx<.15||s<.2)continue;
+  let h=mx===r?60*(((g-b)/(mx-mn))%6):mx===g?60*((b-r)/(mx-mn)+2):60*((r-g)/(mx-mn)+4);if(h<0)h+=360;
+  if(h>=70&&h<=170){G++;T++}else if(h>=45&&h<70){Y++;T++}else if(h>=15&&h<45&&s>.35&&mx<.78){B++;T++}}
+ if(T<150){show('regular','No pude distinguir bien las hojas.',[['Mejora la foto','Acércate, usa luz natural y evita fondos con mucha tierra.']]);return}
+ const v=$('vs').value,gy=(v==='tenax'||v==='variegatum'||v==='tricolor'),col=(v==='purpureum'||v==='maori'),it=[];let st='sano';
+ if(B/T>.2){st='mal';it.push(['Mucho tejido seco o marrón','Suele deberse a riego poco profundo, viento seco o sol muy fuerte. Riega a fondo y deja que se seque la capa superficial; corta las hojas secas desde la base.'])}
+ if(Y/T>.25&&gy){st=st==='mal'?'mal':'regular';it.push(['Hojas amarillentas','Puede ser exceso de agua, mal drenaje o falta de nutrientes. Revisa el drenaje, espacia el riego y abona suave en primavera-verano.'])}
+ if(G/T>.55&&col){st=st==='mal'?'mal':'regular';it.push(['Color apagado','Para una variedad de color, tanta hoja verde indica poca luz. Acércala a sol directo de la mañana.'])}
+ if(!it.length)it.push(['Sin señales claras','El color general se ve acorde. Mantén riego profundo y espaciado, buen drenaje y abono en la temporada de crecimiento.']);
+ show(st,st==='sano'?'Por el color, tu fornio se ve bien.':'Por el color de las hojas, detecto esto:',it,'<p class="small">Análisis básico por color, solo orientativo. Para un diagnóstico detallado, activa el análisis con IA.</p>')}
+async function ai(k){const vs=$('vs').selectedOptions[0].text;
+ const p=`Eres un experto en fornios (Phormium). Analiza la foto de la planta. Variedad indicada por la persona: ${vs}. Responde SOLO un JSON, sin texto extra ni comillas invertidas: {"es_fornio":true|false,"variedad":"","estado":"sano|regular|mal","resumen":"","faltas":[{"problema":"","causa":"","solucion":""}],"luz":"","riego":"","sustrato_abono":""}. Escribe en español, claro y breve, y no inventes lo que no se ve en la foto. Si no es un fornio, dilo en el resumen.`;
+ const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+  body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:cv.toDataURL('image/jpeg',.85).split(',')[1]}},{type:'text',text:p}]}]})});
+ const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+ const t=j.content.filter(x=>x.type==='text').map(x=>x.text).join('');const o=JSON.parse(t.match(/\{[\s\S]*\}/)[0]);
+ const it=(o.faltas||[]).map(f=>[f.problema,`${f.causa?f.causa+'. ':''}${f.solucion||''}`]);
+ [['Luz',o.luz],['Riego',o.riego],['Sustrato y abono',o.sustrato_abono]].forEach(a=>{if(a[1])it.push(a)});
+ show(o.estado,(o.variedad?o.variedad+': ':'')+(o.resumen||''),it,'<p class="small">Diagnóstico por IA a partir de la foto: orientativo, no sustituye la observación directa.</p>')}
+$('go').onclick=async()=>{const k=$('key').value.trim();
+ try{k&&$('rem').checked?localStorage.setItem('fk',k):localStorage.removeItem('fk')}catch(e){}
+ $('go').disabled=true;$('res').innerHTML='<p style="margin:0">Analizando…</p>';
+ try{k?await ai(k):local()}catch(e){$('res').innerHTML=`<p style="margin:0;color:#ffb4a2">No se pudo completar el análisis con IA (${esc(e.message)}). Revisa tu clave y la conexión, o borra la clave para usar el análisis básico.</p>`}
+ $('go').disabled=false};
+</script>
+</body>
+</html>
